@@ -17,3 +17,9 @@ This chapter documents how I made the ThinkPad Thunderbolt 3 dock work with my s
 2. Adjust your UEFI settings for Thunderbolt 3: Disable "Kernel DMA Protection" under Security, This is because when this option is enabled, the following Thunderbolt 3 settings are disabled. Disable "Thunderbolt BIOS Assist Mode", Enable "Wake by Thunderbolt 3" (Optional), Set "Security Level": "Secure Connect", Set "Thunderbolt device": Pre-Boot ACL. Then Reboot. 
 3. Allow the dock to access the PCIe bus automatically whenever it is plugged in: Install [bolt](https://www.archlinux.org/packages/?name=bolt), Connect the dock to the Thunderbolt USB-C Port on your Notebook (Make sure you use the right usb-c port, it should have a little thunderbolt icon next to it), run `boltctl list` copy the uuid, then run `boltctl enroll --policy=auto <uuid>` maybe you need to reboot your system.
 4. In my case I do not need the ethernet port on the dock, but if you do so, enable the kernel module r8152. (See also the [Kernel module](https://wiki.archlinux.org/index.php/Kernel_module) article on how to enable a module.)
+## Troubleshooting
+The whole process of getting the dock up and running seems simple, believe me, it wasn't. The following helped me with the troubleshooting: 
+* [dmesg](https://man7.org/linux/man-pages/man1/dmesg.1.html)
+* [lspci](https://linux.die.net/man/8/lspci)
+* [Google](https://www.google.com/)
+* See also [General Troubleshooting](https://wiki.archlinux.org/index.php/General_troubleshooting) article.
