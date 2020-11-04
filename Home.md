@@ -23,3 +23,4 @@ The whole process of getting the dock up and running seems simple, believe me, i
 * [lspci](https://linux.die.net/man/8/lspci)
 * [Google](https://www.google.com/)
 * See also [General Troubleshooting](https://wiki.archlinux.org/index.php/General_troubleshooting) article.
+Note: _My main problem was that the firmware of the dock was far too old. Therefore bolt did not even recognize it. After I updated the firmware, everything worked fine. _
