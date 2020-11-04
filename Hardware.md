@@ -11,7 +11,7 @@ This chapter documents how I made the ThinkPad Thunderbolt 3 dock work with my s
 The whole process of getting the dock up and running seems simple, believe me, it wasn't. The following helped me with the troubleshooting: 
 * [dmesg](https://man7.org/linux/man-pages/man1/dmesg.1.html)
 * [lspci](https://linux.die.net/man/8/lspci)
-* [fwupd](https://wiki.archlinux.org/index.php/Fwupd)_I'm not sure if that helped, but it's definitely a tool that you should have installed and use._
+* [fwupd](https://wiki.archlinux.org/index.php/Fwupd) _I'm not sure if that helped, but it's definitely a tool that you should have installed and use._
 * I found most help in the "Lenovo ThinkPad Thunderbolt 3 docking station" [section of this article. ](https://wiki.archlinux.org/index.php/Lenovo_ThinkPad_X1_Carbon_(Gen_5)#Lenovo_ThinkPad_USB-C_Dock)
 * [Google](https://www.google.com/)
 * See also [General Troubleshooting](https://wiki.archlinux.org/index.php/General_troubleshooting) article.
