@@ -8,5 +8,11 @@ Pacman, a package manager of Arch Linux, stores all downloaded packages in `/var
 **Remove cached packages that are not currently installed:** `sudo pacman -Sc`
 **Remove all cached packages:** `sudo pacman -Scc`
 ### Remove unused packages (orphans)
-When you install and remove packages in Arch Linux, some unused orphans packages may remain on your system. To find them you need to run this command: `sudo pacman -Qtdq`
+When you install and remove packages in Arch Linux, some unused orphans packages may remain on your system. To find them you need to run this command: `sudo pacman -Qtdq`\
 To remove them, you need to modify the command with the remove action: `sudo pacman -Rns $(pacman -Qtdq)`
+## /home
+### Clean the cache in your /home directory
+In this step, I will show you how to clean Arch Linux by removing the cache files in your /home/user folder.
+
+As we use our system, the cache will fill up and take up a lot of space. So, the first thing you probably would want to do is to clean cache in your user directory. If you want to check the size of your cache folder, you can do it with this command: `sudo du -sh ~/.cache/`\
+To clean it, you need to remove all files inside it: `rm -rf ~/.cache/*`
