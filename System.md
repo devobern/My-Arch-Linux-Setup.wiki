@@ -22,7 +22,7 @@ https://averagelinuxuser.com/clean-arch-linux/
 # Backup
 ## Auto-mount SSD
 First I got a script from [andreafortuna.org](https://andreafortuna.org/2019/06/26/automount-usb-devices-on-linux-using-udev-and-systemd/) which anables me to automatic mount my SSD, when I plug it in. This script I saved to /usr/local/bin/usb-mount.sh and set +x permissions.
-Next I created an unit file (/etc/systemd/system/usb-mount@.service)(we use the "@" filename syntax so we can pass the device name as an argument), so that systemd can call the script: 
+Next I created an unit file (/etc/systemd/system/usb-mount@.service)(we use the "@" filename syntax so we can pass the device name as an argument), so that systemd can call the script: \
 `
 [Unit]
 Description=Mount USB Drive on %i
@@ -34,13 +34,13 @@ ExecStart=/usr/local/bin/usb-mount.sh add %i
 ExecStop=/usr/local/bin/usb-mount.sh remove %i
 `
 
-After that I added some udev rules to /etc/udev/rules.d/99-local.rules: 
+After that I added some udev rules to /etc/udev/rules.d/99-local.rules: \
 `
 KERNEL=="sd[a-z][0-9]", SUBSYSTEMS=="usb", ACTION=="add", RUN+="/bin/systemctl start usb-mount@%k.service"
 KERNEL=="sd[a-z][0-9]", SUBSYSTEMS=="usb", ACTION=="remove", RUN+="/bin/systemctl stop usb-mount@%k.service"
 `
 
-After that i run these commands to enable the configuration: 
+After that i run these commands to enable the configuration: \
 `
 # udevadm control --reload-rules
 # systemctl daemon-reload
