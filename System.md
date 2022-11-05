@@ -21,75 +21,25 @@ https://averagelinuxuser.com/clean-arch-linux/
 
 # Backup
 ## Auto-mount SSD
-`#!/bin/bash
+First I got a script from [andreafortuna.org](https://andreafortuna.org/2019/06/26/automount-usb-devices-on-linux-using-udev-and-systemd/) which anables me to automatic mount my SSD, when I plug it in. This script I saved to /usr/local/bin/usb-mount.sh and set +x permissions.
+Next I created an unit file (/etc/systemd/system/usb-mount@.service)(we use the "@" filename syntax so we can pass the device name as an argument), so that systemd can call the script: 
+`[Unit]
+Description=Mount USB Drive on %i
 
-ACTION=$1
-DEVBASE=$2
-DEVICE="/dev/${DEVBASE}"
+[Service]
+Type=oneshot
+RemainAfterExit=true
+ExecStart=/usr/local/bin/usb-mount.sh add %i
+ExecStop=/usr/local/bin/usb-mount.sh remove %i`
 
-# See if this drive is already mounted
-MOUNT_POINT=$(/bin/mount | /bin/grep ${DEVICE} | /usr/bin/awk '{ print $3 }')
+After that I added some udev rules to /etc/udev/rules.d/99-local.rules:
+`KERNEL=="sd[a-z][0-9]", SUBSYSTEMS=="usb", ACTION=="add", RUN+="/bin/systemctl start usb-mount@%k.service"
+KERNEL=="sd[a-z][0-9]", SUBSYSTEMS=="usb", ACTION=="remove", RUN+="/bin/systemctl stop usb-mount@%k.service"`
 
-do_mount()
-{
-    if [[ -n ${MOUNT_POINT} ]]; then
-        # Already mounted, exit
-        exit 1
-    fi
-
-    # Get info for this drive: $ID_FS_LABEL, $ID_FS_UUID, and $ID_FS_TYPE
-    eval $(/sbin/blkid -o udev ${DEVICE})
-
-    # Figure out a mount point to use
-    LABEL=${ID_FS_LABEL}
-    if [[ -z "${LABEL}" ]]; then
-        LABEL=${DEVBASE}
-    elif /bin/grep -q " /media/${LABEL} " /etc/mtab; then
-        # Already in use, make a unique one
-        LABEL+="-${DEVBASE}"
-    fi
-    MOUNT_POINT="/media/${LABEL}"
-
-    /bin/mkdir -p ${MOUNT_POINT}
-
-    # Global mount options
-    OPTS="rw,relatime"
-
-    # File system type specific mount options
-    if [[ ${ID_FS_TYPE} == "vfat" ]]; then
-        OPTS+=",users,gid=100,umask=000,shortname=mixed,utf8=1,flush"
-    fi
-
-    if ! /bin/mount -o ${OPTS} ${DEVICE} ${MOUNT_POINT}; then
-        # Error during mount process: cleanup mountpoint
-        /bin/rmdir ${MOUNT_POINT}
-        exit 1
-    fi
-
-    # Bonus track: send desktop notification to user
-    sudo -u nicolin DISPLAY=:0 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus notify-send "Device ${DEVICE} mounted at ${MOUNT_POINT}"
-}
-
-do_unmount()
-{
-    if [[ -n ${MOUNT_POINT} ]]; then
-        /bin/umount -l ${DEVICE}
-    fi
-
-    # Delete all empty dirs in /media that aren't being used as mount points. 
-    for f in /media/* ; do
-        if [[ -n $(/usr/bin/find "$f" -maxdepth 0 -type d -empty) ]]; then
-            if ! /bin/grep -q " $f " /etc/mtab; then
-                /bin/rmdir "$f"
-            fi
-        fi
-    done
-}
-case "${ACTION}" in
-    add)
-        do_mount
-        ;;
-    remove)
-        do_unmount
-        ;;
-esac`
+After that i run these commands to enable the configuration: 
+`
+# udevadm control --reload-rules
+# systemctl daemon-reload
+`
+## Sources
+[andreafortuna.org](https://andreafortuna.org/2019/06/26/automount-usb-devices-on-linux-using-udev-and-systemd/)
