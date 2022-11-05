@@ -42,8 +42,9 @@ KERNEL=="sd[a-z][0-9]", SUBSYSTEMS=="usb", ACTION=="remove", RUN+="/bin/systemct
 
 After that i run these commands to enable the configuration: \
 `
-# udevadm control --reload-rules
-# systemctl daemon-reload
+udevadm control --reload-rules
+systemctl daemon-reload
 `
+**See also all files in the repo.**
 ## Sources
 [andreafortuna.org](https://andreafortuna.org/2019/06/26/automount-usb-devices-on-linux-using-udev-and-systemd/)
