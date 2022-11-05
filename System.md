@@ -33,8 +33,10 @@ ExecStart=/usr/local/bin/usb-mount.sh add %i
 ExecStop=/usr/local/bin/usb-mount.sh remove %i`
 
 After that I added some udev rules to /etc/udev/rules.d/99-local.rules:
-`KERNEL=="sd[a-z][0-9]", SUBSYSTEMS=="usb", ACTION=="add", RUN+="/bin/systemctl start usb-mount@%k.service"
-KERNEL=="sd[a-z][0-9]", SUBSYSTEMS=="usb", ACTION=="remove", RUN+="/bin/systemctl stop usb-mount@%k.service"`
+`
+KERNEL=="sd[a-z][0-9]", SUBSYSTEMS=="usb", ACTION=="add", RUN+="/bin/systemctl start usb-mount@%k.service"
+KERNEL=="sd[a-z][0-9]", SUBSYSTEMS=="usb", ACTION=="remove", RUN+="/bin/systemctl stop usb-mount@%k.service"
+`
 
 After that i run these commands to enable the configuration: 
 `
